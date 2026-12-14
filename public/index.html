@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocuMind AI — Ask Questions About Your PDF</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </div>
+        <div>
+          <h1>DocuMind AI</h1>
+          <p class="subtitle">Upload a PDF and ask questions using Groq</p>
+        </div>
+      </div>
+
+      <button id="settingsBtn" class="btn-ghost" type="button" aria-expanded="false" aria-controls="settingsPanel">
+        Model &amp; Key
+      </button>
+    </header>
+
+    <section id="settingsPanel" class="settings-panel hidden" aria-label="Groq Settings">
+      <div class="settings-grid">
+        <label class="field">
+          <span>Model</span>
+          <select id="modelSelect">
+            <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (Fast)</option>
+            <option value="openai/gpt-oss-120b">openai/gpt-oss-120b (Smart)</option>
+            <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Groq API Key (free at console.groq.com/keys)</span>
+          <input id="apiKeyInput" type="password" placeholder="gsk_..." autocomplete="off" />
+        </label>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <!-- Upload / Document Panel -->
+      <section class="card upload-card" aria-label="PDF Upload">
+        <h2>1. Upload PDF</h2>
+
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload PDF file">
+          <input id="pdfInput" type="file" accept=".pdf,application/pdf" hidden />
+          <div class="drop-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <p class="drop-title">Drop your PDF here or <span>browse</span></p>
+          <p class="drop-hint">Max 20 MB • Text-based PDFs</p>
+        </div>
+
+        <div id="uploadStatus" class="status-banner hidden" role="status"></div>
+
+        <div id="docInfo" class="doc-info hidden">
+          <div class="doc-header">
+            <div class="doc-badge">PDF Ready</div>
+            <button id="changePdfBtn" class="btn-link" type="button">Change PDF</button>
+          </div>
+          <p id="docName" class="doc-name"></p>
+          <p id="docMeta" class="doc-meta"></p>
+          <div class="doc-preview-wrap">
+            <span class="preview-label">Preview</span>
+            <p id="docPreview" class="doc-preview"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat / Q&A Panel -->
+      <section class="card chat-card" aria-label="Ask Questions">
+        <div class="chat-header">
+          <h2>2. Ask Questions</h2>
+          <button id="clearChatBtn" class="btn-link hidden" type="button">Clear chat</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div id="emptyState" class="empty-state">
+            <p>Upload a PDF on the left to start asking questions about it.</p>
+          </div>
+        </div>
+
+        <div id="suggestions" class="suggestions hidden">
+          <button type="button" class="chip" data-q="Summarize this document in a few bullet points.">Summarize document</button>
+          <button type="button" class="chip" data-q="What are the key takeaways or main points?">Key takeaways</button>
+          <button type="button" class="chip" data-q="List any important dates, numbers, or names mentioned.">Important details</button>
+        </div>
+
+        <form id="askForm" class="ask-form">
+          <input
+            id="questionInput"
+            type="text"
+            placeholder="Upload a PDF first, then ask a question..."
+            disabled
+            autocomplete="off"
+          />
+          <button id="askBtn" type="submit" class="btn-primary" disabled>Ask</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
